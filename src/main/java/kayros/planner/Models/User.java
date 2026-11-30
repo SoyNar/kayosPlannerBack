@@ -2,11 +2,16 @@ package kayros.planner.Models;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import kayros.planner.Utils.Roles;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Table(name = "users")
@@ -14,7 +19,7 @@ import java.util.List;
 @Getter
 @Setter
 @RequiredArgsConstructor
-public class User {
+public class User implements UserDetails {
 
 
     @Id
@@ -37,4 +42,36 @@ public class User {
     @OneToMany(mappedBy = "user", cascade =  CascadeType.ALL , orphanRemoval = true)
     private  List<Category> categories = new ArrayList<>();
 
+    @Enumerated(EnumType.STRING)
+    private Roles role = Roles.USER;
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
+    }
+
+    @Override
+        public String getUsername() {
+            return  getEmail();
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return UserDetails.super.isAccountNonExpired();
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return UserDetails.super.isAccountNonLocked();
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return UserDetails.super.isCredentialsNonExpired();
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return UserDetails.super.isEnabled();
+    }
 }
