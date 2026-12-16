@@ -2,6 +2,7 @@ package kayros.planner.Services.Impl;
 
 import kayros.planner.DTOS.Request.ScheduleBlockRequestDTO;
 import kayros.planner.DTOS.Response.ScheduleBlockResponseDTO;
+import kayros.planner.Exceptions.Customs.EntityNotFoundException;
 import kayros.planner.Exceptions.Customs.ValidationException;
 import kayros.planner.Mappers.ScheduleBlockMapper;
 import kayros.planner.Models.ScheduleBlock;
@@ -41,6 +42,21 @@ public class ScheduleBlockServiceImpl implements ScheduleBlockServiceI {
     @Override
     public List<ScheduleBlockResponseDTO> findMineBySpace(Long spaceId, Long userId) {
        return  mapper.toDTOList(blockRepo.findAllBySpaceIdAndSpaceUserId(spaceId,userId));
+    }
+
+    @Override
+    public ScheduleBlockResponseDTO update(ScheduleBlockRequestDTO request, Long blockId, Long userId)
+    {
+        validate(request);
+        ScheduleBlock block = this.blockRepo.findByIdAndSpaceUserId(blockId,userId).orElseThrow(() -> new EntityNotFoundException("No se encontró"));
+        block.setTitle(request.title());
+        block.setStartTime(request.startTime());
+        block.setEndTime(request.endTime());
+        block.setWeekday(request.weekday());
+        block.setBlockDate(request.blockDate());
+        block.setNote(request.note());
+        relationResolver.attach(block,request,userId);
+        return mapper.toDTO(block);
     }
 
     private void  validate(ScheduleBlockRequestDTO req){

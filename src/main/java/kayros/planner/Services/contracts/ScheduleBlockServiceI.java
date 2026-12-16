@@ -9,5 +9,6 @@ public interface ScheduleBlockServiceI {
 
     ScheduleBlockResponseDTO create(ScheduleBlockRequestDTO request, Long userId);
     List<ScheduleBlockResponseDTO> findMineBySpace(Long spaceId, Long userId);
+    ScheduleBlockResponseDTO update(ScheduleBlockRequestDTO request, Long blockId,Long userId);
 
 }

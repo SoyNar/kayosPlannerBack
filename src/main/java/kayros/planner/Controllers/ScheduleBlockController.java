@@ -8,6 +8,7 @@ import kayros.planner.Services.contracts.ScheduleBlockServiceI;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -39,5 +40,14 @@ public class ScheduleBlockController {
         List<ScheduleBlockResponseDTO> list = this.scheduleBlockService.findMineBySpace(spaceId,user.id());
         return  ResponseEntity.status(HttpStatus.OK).body(list);
 
+    }
+
+    @Transactional
+    @PutMapping("/{id}")
+    public  ResponseEntity<ScheduleBlockResponseDTO> update(@PathVariable Long id,
+                                                           @Valid @RequestBody ScheduleBlockRequestDTO req,
+                                                                @AuthenticationPrincipal AuthUser user){
+        ScheduleBlockResponseDTO resp = this.scheduleBlockService.update(req,id,user.id());
+        return  ResponseEntity.status(HttpStatus.OK).body(resp);
     }
 }
