@@ -1,7 +1,10 @@
 package kayros.planner.Services.Impl;
 
+import kayros.planner.DTOS.Request.ChangeStatusRequestDTO;
 import kayros.planner.DTOS.Request.TaskRequestDTO;
+import kayros.planner.DTOS.Response.ChangeStatusResponseDTO;
 import kayros.planner.DTOS.Response.TaskResponseDTO;
+import kayros.planner.Exceptions.Customs.EntityNotFoundException;
 import kayros.planner.Mappers.TaskMapper;
 import kayros.planner.Models.Task;
 import kayros.planner.RelationalResolvers.TaskRelationResolver;
@@ -29,16 +32,27 @@ public class TaskServiceImpl implements TaskServiceI {
 
    }
 
-    @Override
-    public List<TaskResponseDTO> all() {
-        return mapper.toDtoList(taskRepo.findAllBy());
-    }
 
     @Transactional
     @Override
-    public TaskResponseDTO create(TaskRequestDTO requestDTO) {
+    public TaskResponseDTO create(TaskRequestDTO requestDTO,Long userID) {
         Task task = mapper.toEntity(requestDTO);
-        relationResolver.toAssignTo(task,requestDTO.spaceId(),requestDTO.categoryId(),requestDTO.userId());
+        relationResolver.toAssignTo(task,requestDTO.spaceId(),requestDTO.categoryId(),userID);
         return mapper.toDTO(taskRepo.save(task));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TaskResponseDTO> findMineBySpace(Long userId,Long spaceId) {
+        return mapper.toDtoList(taskRepo.findAllBySpaceIdAndSpaceUserId(spaceId, userId));
+    }
+
+    @Override
+    public TaskResponseDTO changeStatus(Long id,ChangeStatusRequestDTO requestDTO) {
+
+       Task task = this.taskRepo.findById(id).orElseThrow(()-> new EntityNotFoundException("Tarea no encontrada"));
+       task.setStatus(requestDTO.status());
+       Task saved = this.taskRepo.save(task);
+        return mapper.toDTO(saved);
     }
 }

@@ -8,7 +8,7 @@ import java.util.List;
 public interface SpaceServiceI {
 
     SpaceResponseDTO create(SpaceRequestDTO requestDTO,Long UserId);
-    List<SpaceResponseDTO> all();
+    List<SpaceResponseDTO> allByUser(Long userId);
 
 
 }

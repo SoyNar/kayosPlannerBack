@@ -24,6 +24,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter
     public JwtAuthenticationFilter(JwtServiceI jwtServiceI){
         this.jwtServiceI = jwtServiceI;
     }
+
     @Override
     protected void doFilterInternal(
             HttpServletRequest request, HttpServletResponse response, FilterChain chain)

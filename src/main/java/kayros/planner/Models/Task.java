@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Getter
 @Setter
@@ -38,6 +39,7 @@ public class Task {
 
     private LocalDate dueDate;
 
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assigned_id")
     private User user;
@@ -49,4 +51,8 @@ public class Task {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "space_id")
     private Space space;
+
+    private LocalDate scheduledDate;
+    private LocalTime startTime;
+    private LocalTime endTime;
 }

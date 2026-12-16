@@ -18,12 +18,12 @@ public class Category {
     private  Long id;
 
     //trabajo unviersidad
-    @Column(nullable = false,unique = true)
+    @Column(nullable = false)
     private String name;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private CategoryColor category = CategoryColor.PURPLE;
+    private CategoryColor color = CategoryColor.PURPLE;
 
     @ManyToOne(fetch = FetchType.LAZY,optional = false)
     private  User user;

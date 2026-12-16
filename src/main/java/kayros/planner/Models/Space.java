@@ -41,7 +41,7 @@ public class Space {
     public  void  removeScheduleBlock(ScheduleBlock scheduleBlock)
     {
         scheduleBlocks.remove(scheduleBlock);
-        scheduleBlock.setSpace(this);
+        scheduleBlock.setSpace(null);
 
     }
 

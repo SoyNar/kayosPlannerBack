@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Getter
 @Setter
@@ -25,16 +26,16 @@ public class ScheduleBlock {
     private  String title;
 
     @Column(nullable = false)
-    private Integer startHour;
+    private LocalTime startTime;
 
     @Column(nullable = false)
-    private  Integer endHour;
+    private LocalTime endTime;
 
 
     private LocalDate blockDate;
 
     private  String note;
-
+    // 0 = lunes ... 6 = domingo (igual que el front). Null si el bloque es de fecha única.
     private  Integer weekday;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

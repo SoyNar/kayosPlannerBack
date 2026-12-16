@@ -9,8 +9,10 @@ import kayros.planner.Repositories.SpaceRepository;
 import kayros.planner.Repositories.UserRepository;
 import kayros.planner.Services.contracts.SpaceServiceI;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+
 @Service
 public class SpaceServiceImpl implements SpaceServiceI {
 
@@ -36,7 +38,9 @@ public class SpaceServiceImpl implements SpaceServiceI {
     }
 
     @Override
-    public List<SpaceResponseDTO> all() {
-        return List.of();
+    @Transactional(readOnly = true)
+    public List<SpaceResponseDTO> allByUser(Long userId) {
+        List<Space> spaces = spaceRepo.findByUserIdOrderByIdAsc(userId);
+        return  mapper.toDTOList(spaces);
     }
 }

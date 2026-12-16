@@ -6,6 +6,8 @@ import kayros.planner.Models.Space;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface SpaceMapper {
 
@@ -17,4 +19,8 @@ public interface SpaceMapper {
     @Mapping(target = "tasks",ignore = true)
     @Mapping(target = "scheduleBlocks",ignore = true)
     Space toEntity(SpaceRequestDTO responseDTO);
+
+    List<SpaceResponseDTO> toDTOList(List<Space> spaces);
+
+
 }

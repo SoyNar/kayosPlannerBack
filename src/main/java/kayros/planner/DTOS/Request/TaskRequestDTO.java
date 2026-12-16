@@ -13,7 +13,7 @@ public record TaskRequestDTO( @NotBlank String name,
                               TaskPriority priority,
                               LocalDate dueDate,
                               Long categoryId,
-                              @NotNull Long spaceId,
-                              Long userId)
+                              @NotNull Long spaceId
+)
 {
 }

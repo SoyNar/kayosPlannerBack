@@ -10,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/space")
 public class SpaceController {
@@ -27,4 +29,11 @@ public class SpaceController {
        return  ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
 
     }
+
+    @GetMapping
+    public ResponseEntity<List<SpaceResponseDTO>> allByUser(@AuthenticationPrincipal AuthUser user){
+        List<SpaceResponseDTO> spacesDTO = this.spaceServiceI.allByUser(user.id());
+        return  ResponseEntity.status(HttpStatus.OK).body(spacesDTO);
+    }
+
 }
